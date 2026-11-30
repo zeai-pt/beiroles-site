@@ -78,7 +78,7 @@ body.home::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:non
 @keyframes ping{70%{box-shadow:0 0 0 10px rgba(242,178,51,0)}100%{box-shadow:0 0 0 0 rgba(242,178,51,0)}}
 
 .title{margin:0 0 .12em;line-height:.86;font-weight:800;letter-spacing:-.045em}
-.title-o{display:inline-block;vertical-align:top;font-size:clamp(1.5rem,3.6vw,2.8rem);line-height:1;letter-spacing:0;color:var(--ouro);font-weight:800;margin:.32em .12em 0 0;padding:.12em .3em;border:2px solid currentColor;border-radius:.4em;transform:rotate(-8deg)}
+.title-o{display:inline-block;vertical-align:top;font-size:clamp(1.5rem,3.6vw,2.8rem);line-height:1;letter-spacing:0;color:var(--ouro);font-weight:800;margin:.32em .28em 0 0;padding:.12em .3em;border:2px solid currentColor;border-radius:.4em;transform:rotate(-8deg)}
 .title-word{display:inline-block;font-size:clamp(4.2rem,15vw,10.5rem);
   background:linear-gradient(180deg,#fff 30%,#ffe2b0 70%,var(--ouro) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
   filter:drop-shadow(0 10px 40px rgba(240,138,75,.35));padding-bottom:.06em}
@@ -337,6 +337,7 @@ body:not(.home) .topbar{background:rgba(11,13,31,.85)}
   .field{border-radius:22px;flex-direction:column}
   .field .btn{width:100%}
   .brand span{font-size:.98rem}
+  .title-o{margin-right:.4em}
   .floater{font-size:.8rem;padding:8px 12px 8px 10px}
   .f2{right:-4px}
 }
