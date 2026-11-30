@@ -153,7 +153,7 @@
       const data = await res.json().catch(() => ({}));
       if (res.ok && data.success) {
         form.reset();
-        show("Obrigado! Vais receber um email para confirmar a inscrição. Vê também no spam.", true);
+        show("Obrigado! Ficaste inscrito na newsletter do Beirolês. Se chegar um email a pedir confirmação, é só carregar no botão (vê também no spam).", true);
       } else {
         show("Não consegui inscrever-te agora. Tenta outra vez daqui a pouco.", false);
       }
