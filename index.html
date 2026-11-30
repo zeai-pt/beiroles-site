@@ -2,7 +2,7 @@
 <html lang="pt-PT">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>O Beirolês — lendas, terras, festas, falares e receitas das Beiras</title>
 <meta name="description" content="Sou o Beirolês. Ando de terra em terra a contar as lendas, as festas, os falares e as receitas das Beiras. Vem comigo no Facebook, no Instagram, no TikTok ou na newsletter.">
 <meta property="og:title" content="O Beirolês — histórias das Beiras">
@@ -14,20 +14,26 @@
 <meta property="og:locale" content="pt_PT">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#16130F">
+<meta name="theme-color" content="#0b0d1f">
 <link rel="canonical" href="https://beiroles.pt/">
 <link rel="icon" href="img/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/atkinson-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/beiroles-riso.webp" as="image" type="image/webp">
 <link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.classList.add("js")</script>
 </head>
-<body>
+<body class="home">
+
+<a class="skip" href="#conteudo">Saltar para o conteúdo</a>
+<div class="progress" aria-hidden="true"><span></span></div>
 
 <header class="topbar">
-  <a class="brand" href="#topo"><img src="img/favicon.png" alt="" width="32" height="32"> O Beirolês</a>
+  <a class="brand" href="#topo" aria-label="O Beirolês, início"><img src="img/favicon.png" alt="" width="34" height="34"><span>O Beirolês</span></a>
   <nav aria-label="Secções">
     <a href="#paginas">O que conto</a>
+    <a href="#app">A app</a>
     <a href="#redes">Redes</a>
     <a class="btn btn-sm" href="#newsletter">Newsletter</a>
   </nav>
@@ -35,46 +41,93 @@
 
 <main id="topo">
 
-<section class="hero">
+<!-- ============ HERO 3D ============ -->
+<section class="hero" aria-labelledby="titulo">
+  <canvas id="serra" aria-hidden="true"></canvas>
+  <div class="hero-shade" aria-hidden="true"></div>
+
   <div class="wrap hero-grid">
     <div class="hero-text">
+      <a class="chip" href="#app"><span class="dot"></span> Novidade: a app do Beirolês está a caminho <span aria-hidden="true">→</span></a>
       <p class="kicker">Das Beiras, com humor e sem pressa</p>
-      <h1>O <span>Beirolês</span></h1>
-      <p class="sub">Lendas, terras, festas, falares e receitas das Beiras</p>
-      <p class="lead">Sou o Beirolês, um beirão de boina que anda de terra em terra a contar o que cá se vive. Cabelo já não é muito, mas histórias é que não me faltam. Correr para quê, se a serra não sai do sítio?</p>
+      <h1 id="titulo" class="title" aria-label="O Beirolês"><span class="title-o" aria-hidden="true">O</span><span class="title-word" aria-hidden="true">Beirolês</span></h1>
+      <p class="sub">Lendas, terras, festas, falares e receitas das Beiras.</p>
+      <p class="lead">Sou o Beirolês, um beirão de boina que anda de terra em terra a contar o que cá se vive. Cabelo já não é muito, mas histórias é que não me faltam.</p>
       <div class="cta-row">
-        <a class="btn" href="#newsletter">Quero a newsletter</a>
-        <a class="btn btn-ghost" href="#redes">As minhas redes</a>
+        <a class="btn btn-glow" href="#newsletter">Quero a newsletter <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        <a class="btn btn-ghost" href="#paginas">O que eu conto</a>
       </div>
     </div>
-    <figure class="hero-figure">
-      <img src="img/beiroles-riso.webp" width="420" height="772" alt="O Beirolês, um beirão de boina preta, colete verde e lenço vermelho, a rir e de dedo no ar">
-    </figure>
+
+    <div class="hero-figure" data-tilt-scene>
+      <div class="halo" aria-hidden="true"></div>
+      <div class="orbit" aria-hidden="true"><span></span><span></span><span></span></div>
+      <figure class="char">
+        <img src="img/beiroles-riso.webp" width="420" height="772" fetchpriority="high" alt="O Beirolês, um beirão de boina preta, colete verde e lenço vermelho, a rir e de dedo no ar">
+      </figure>
+      <div class="ground" aria-hidden="true"></div>
+      <p class="bubble"><span data-quote>Correr para quê, se a serra não sai do sítio?</span></p>
+    </div>
   </div>
+
+  <a class="scroll-hint" href="#paginas" aria-label="Descer para o conteúdo"><span></span></a>
 </section>
 
-<section id="paginas" class="section">
+<!-- ============ FAIXA ============ -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Lendas</span><i>✦</i><span>Terras</span><i>✦</i><span>Festas</span><i>✦</i><span>Falares</span><i>✦</i><span>Receitas</span><i>✦</i>
+    <span>Lendas</span><i>✦</i><span>Terras</span><i>✦</i><span>Festas</span><i>✦</i><span>Falares</span><i>✦</i><span>Receitas</span><i>✦</i>
+  </div>
+</div>
+
+<div id="conteudo"></div>
+
+<!-- ============ TEMAS ============ -->
+<section id="paginas" class="section paper">
   <div class="wrap">
-    <h2>O que encontras nas minhas páginas</h2>
-    <p class="intro">Aparece no Facebook, no Instagram ou no TikTok e ficas a par. Deixo-te também a newsletter, para não perderes nada.</p>
-    <div class="topics">
-      <article class="topic">
+    <header class="section-head reveal">
+      <p class="eyebrow">01 — O que conto</p>
+      <h2>O que encontras <em>nas minhas páginas</em></h2>
+      <p class="intro">Aparece no Facebook, no Instagram ou no TikTok e ficas a par. Deixo-te também a newsletter, para não perderes nada.</p>
+    </header>
+
+    <div class="bento">
+      <article class="card card-feature reveal" data-tilt>
+        <div class="card-glare" aria-hidden="true"></div>
+        <span class="num">01</span>
+        <svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 12c6-3 12-3 18 1v25c-6-4-12-4-18-1z"/><path d="M42 12c-6-3-12-3-18 1v25c6-4 12-4 18-1z"/><path d="M33 5a4 4 0 1 0 4 5 3 3 0 0 1-4-5z"/></svg>
         <h3>Lendas</h3>
         <p>As histórias das Beiras, contadas como o povo as conta. Umas fazem rir, outras fazem pensar.</p>
+        <div class="feature-art" aria-hidden="true">
+          <svg viewBox="0 0 400 160" preserveAspectRatio="none"><path class="m3" d="M0 160V96l40-26 34 18 52-48 46 40 30-20 52 44 40-30 48 34 58-40v92z"/><path class="m2" d="M0 160v-40l56-30 44 24 60-40 54 44 46-26 60 34 80-36v70z"/><path class="m1" d="M0 160v-22l70-22 60 16 70-26 80 26 60-14 60 18v24z"/></svg>
+        </div>
       </article>
-      <article class="topic">
+      <article class="card reveal" data-tilt>
+        <div class="card-glare" aria-hidden="true"></div>
+        <span class="num">02</span>
+        <svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M3 40 17 16l8 12 6-8 14 20z"/><path d="m14 21 3 3 3-3"/></svg>
         <h3>Terras</h3>
         <p>De serra em serra e de vila em vila, os lugares e as gentes cá do sítio.</p>
       </article>
-      <article class="topic">
+      <article class="card reveal" data-tilt>
+        <div class="card-glare" aria-hidden="true"></div>
+        <span class="num">03</span>
+        <svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M3 10c14 8 28 8 42 0"/><path d="m9 13 3 10 4-8m6 3 2 10 3-10m6-3 3 9 3-11"/><circle cx="12" cy="36" r="2"/><circle cx="24" cy="40" r="2"/><circle cx="36" cy="35" r="2"/></svg>
         <h3>Festas</h3>
         <p>Romarias, feiras e aquela azáfama que só as Beiras sabem ter.</p>
       </article>
-      <article class="topic">
+      <article class="card reveal" data-tilt>
+        <div class="card-glare" aria-hidden="true"></div>
+        <span class="num">04</span>
+        <svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 8h24a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H16l-7 6v-6H6a4 4 0 0 1-4-4V12a4 4 0 0 1 4-4z"/><path d="M38 18h4a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4h-2v6l-7-6H24a4 4 0 0 1-4-4v-2"/></svg>
         <h3>Falares</h3>
         <p>Palavras, provérbios e umas expressões à beirão, para não ficares à nora.</p>
       </article>
-      <article class="topic">
+      <article class="card reveal" data-tilt>
+        <div class="card-glare" aria-hidden="true"></div>
+        <span class="num">05</span>
+        <svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 22h36v6a12 12 0 0 1-12 12H18A12 12 0 0 1 6 28z"/><path d="M2 22h4m36 0h4M18 6c-2 3 2 5 0 9m8-9c-2 3 2 5 0 9m8-9c-2 3 2 5 0 9"/></svg>
         <h3>Receitas</h3>
         <p>A comida da terra, daquelas que se fazem em casa e se comem à mesa.</p>
       </article>
@@ -82,59 +135,131 @@
   </div>
 </section>
 
-<section id="redes" class="section alt">
-  <div class="wrap about-grid">
-    <div>
-      <h2>Vem comigo</h2>
-      <p>Se me queres acompanhar, aparece por aqui:</p>
-      <ul class="social">
-        <li>
-          <a href="https://www.facebook.com/profile.php?id=61588600822957" rel="noopener noreferrer" target="_blank">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-5 2.2-5 5v3H6v4h3v8h4v-8h3.2l.8-4H13V9c0-.6.4-1 1-1z"/></svg>
-            Facebook
-          </a>
-        </li>
-        <li>
-          <a href="https://www.instagram.com/beiroles" rel="noopener noreferrer" target="_blank">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zm10 2H7a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm-5 3.2A3.8 3.8 0 1 1 8.2 12 3.8 3.8 0 0 1 12 8.2zm0 2A1.8 1.8 0 1 0 13.8 12 1.8 1.8 0 0 0 12 10.2zM17.4 7.1a.9.9 0 1 1-.9.9.9.9 0 0 1 .9-.9z"/></svg>
-            Instagram
-          </a>
-        </li>
-        <li>
-          <a href="https://www.tiktok.com/@beiroles" rel="noopener noreferrer" target="_blank">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3c.3 2.4 1.6 4.2 4 4.6v3c-1.4 0-2.7-.5-4-1.3v6.4A6.7 6.7 0 1 1 9.5 9.2v3.1a3.5 3.5 0 1 0 2.5 3.3V3h2z"/></svg>
-            TikTok
-          </a>
-        </li>
-      </ul>
-      <p class="motto">As Beiras são melhores do que tu pensas!</p>
-    </div>
-  </div>
-</section>
-
-<section id="newsletter" class="section news">
-  <div class="wrap news-grid">
-    <div>
-      <h2>A newsletter do Beirolês</h2>
-      <p class="intro">De vez em quando mando-te notícias das Beiras para o correio: uma história, uma festa, uma palavra à beirão. Sem enfado, e sais quando quiseres.</p>
-    </div>
-    <form class="signup" method="post" action="https://dec9aac6.sibforms.com/serve/MUIFAIe3t8RlbF22K8ywPNQDO0FspeMsp84mU2vhTFoVUFDFAsQFgVx2MUDILcPhJM20GbFE12L2bdOqYewrWEFBGP8MER0ICCCg7OMMyyMA0_iAFgiWv2MjPd0IAW8SP4c7c-FF0djMluiRTe4aa8WoZsf17w3-UxjB2evv8zHXJYQCSL-raocsYsg1CdWUVAXZces8hEFGRqShSQ==">
-      <label for="EMAIL">O teu email</label>
-      <div class="signup-row">
-        <input type="email" id="EMAIL" name="EMAIL" placeholder="o.teu@email.pt" autocomplete="email" required>
-        <button class="btn" type="submit">Quero receber</button>
+<!-- ============ APP ============ -->
+<section id="app" class="section app">
+  <div class="app-bg" aria-hidden="true"></div>
+  <div class="wrap app-grid">
+    <div class="app-text reveal">
+      <p class="eyebrow"><span class="badge-soon">Em breve</span> 02 — A app</p>
+      <h2>As Beiras <em>no teu bolso.</em></h2>
+      <p class="intro">Ando a preparar a app do Beirolês: as lendas, as terras, as festas, os falares e as receitas, tudo num só sítio e sempre à mão. Quem estiver na newsletter é o primeiro a saber quando sair.</p>
+      <div class="stores">
+        <span class="store" aria-disabled="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.5 2.1-3.6a4.5 4.5 0 0 0-3.5-1.9c-1.5-.2-2.9.9-3.7.9s-1.9-.9-3.2-.8A4.7 4.7 0 0 0 4.2 9.6c-1.7 2.9-.4 7.3 1.2 9.7.8 1.2 1.8 2.5 3 2.4s1.7-.8 3.1-.8 1.9.8 3.2.8 2.1-1.2 2.9-2.4a10 10 0 0 0 1.3-2.7 4.2 4.2 0 0 1-2.5-4zM14 5.4A4.3 4.3 0 0 0 15 2.3a4.4 4.4 0 0 0-2.9 1.5 4.1 4.1 0 0 0-1 3 3.7 3.7 0 0 0 2.9-1.4z"/></svg>
+          <span><small>Em breve na</small>App Store</span>
+        </span>
+        <span class="store" aria-disabled="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.6v18.8c0 .4.4.6.7.4l10.6-10a.6.6 0 0 0 0-.9L4.7 2.2c-.3-.2-.7 0-.7.4zm12.8 6.2L6.7 3l9 8.4zm0 6.4-1.1-1-9 8.4zm1.3-5.5-1.6 1.6a.6.6 0 0 0 0 .9l1.6 1.5 3-1.7c.6-.3.6-1.2 0-1.5z"/></svg>
+          <span><small>Em breve no</small>Google Play</span>
+        </span>
       </div>
-      <label class="consent"><input type="checkbox" name="OPT_IN" value="1" required> Aceito receber a newsletter do Beirolês. Podes sair quando quiseres. <a href="privacidade.html">Privacidade</a></label>
-      <input type="text" name="email_address_check" value="" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <input type="hidden" name="locale" value="pt">
-    </form>
+      <a class="btn" href="#newsletter">Avisa-me quando sair</a>
+    </div>
+
+    <div class="phone-stage reveal" data-tilt-scene>
+      <div class="phone" data-phone>
+        <div class="phone-side" aria-hidden="true"></div>
+        <div class="phone-screen" role="img" aria-label="Pré-visualização da futura app do Beirolês">
+          <div class="ps-status"><span>9:41</span><span class="ps-island"></span><span>●●●</span></div>
+          <div class="ps-head">
+            <img src="img/favicon.png" alt="" width="40" height="40">
+            <div><small>Olá, sê bem-vindo</small><strong>O Beirolês</strong></div>
+          </div>
+          <div class="ps-hero">
+            <svg viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="psg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b1b47"/><stop offset=".7" stop-color="#f08a4b"/></linearGradient></defs><rect width="300" height="120" fill="url(#psg)"/><circle cx="200" cy="78" r="16" fill="#ffd27a"/><path d="M0 120V80l50-30 40 24 50-40 50 36 40-20 70 40v30z" fill="#3a2b45"/><path d="M0 120v-24l70-20 60 14 70-24 100 30v24z" fill="#1d2a1c"/></svg>
+            <span class="ps-tag">Lendas</span>
+            <strong>Lendas das Beiras</strong>
+            <small>Contadas como o povo as conta</small>
+          </div>
+          <div class="ps-chips"><span class="on">Lendas</span><span>Terras</span><span>Festas</span><span>Falares</span><span>Receitas</span></div>
+          <div class="ps-row"><i class="r1"></i><div><strong>Terras</strong><small>De serra em serra, de vila em vila</small></div></div>
+          <div class="ps-row"><i class="r2"></i><div><strong>Festas</strong><small>Romarias, feiras e azáfama</small></div></div>
+          <div class="ps-row"><i class="r3"></i><div><strong>Receitas</strong><small>A comida da terra</small></div></div>
+          <div class="ps-tab"><span class="on"></span><span></span><span></span><span></span></div>
+        </div>
+      </div>
+      <span class="floater f1" aria-hidden="true">Lendas</span>
+      <span class="floater f2" aria-hidden="true">Terras</span>
+      <span class="floater f3" aria-hidden="true">Receitas</span>
+    </div>
   </div>
 </section>
 
-<section id="contacto" class="section">
-  <div class="wrap contact">
-    <h2>Escreve-me</h2>
-    <p>Se me quiseres escrever, o correio chega a <a href="mailto:geral@beiroles.pt">geral@beiroles.pt</a>.</p>
+<!-- ============ REDES ============ -->
+<section id="redes" class="section paper">
+  <div class="wrap">
+    <header class="section-head reveal">
+      <p class="eyebrow">03 — Redes</p>
+      <h2>Vem <em>comigo.</em></h2>
+      <p class="intro">Se me queres acompanhar, aparece por aqui. Há sempre conversa.</p>
+    </header>
+    <ul class="social">
+      <li class="reveal">
+        <a class="soc soc-fb" href="https://www.facebook.com/profile.php?id=61588600822957" rel="noopener noreferrer" target="_blank" data-tilt>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-5 2.2-5 5v3H6v4h3v8h4v-8h3.2l.8-4H13V9c0-.6.4-1 1-1z"/></svg>
+          <span class="soc-name">Facebook</span><span class="soc-cta">Seguir <span aria-hidden="true">↗</span></span>
+        </a>
+      </li>
+      <li class="reveal">
+        <a class="soc soc-ig" href="https://www.instagram.com/beiroles" rel="noopener noreferrer" target="_blank" data-tilt>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zm10 2H7a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm-5 3.2A3.8 3.8 0 1 1 8.2 12 3.8 3.8 0 0 1 12 8.2zm0 2A1.8 1.8 0 1 0 13.8 12 1.8 1.8 0 0 0 12 10.2zM17.4 7.1a.9.9 0 1 1-.9.9.9.9 0 0 1 .9-.9z"/></svg>
+          <span class="soc-name">Instagram</span><span class="soc-cta">@beiroles <span aria-hidden="true">↗</span></span>
+        </a>
+      </li>
+      <li class="reveal">
+        <a class="soc soc-tt" href="https://www.tiktok.com/@beiroles" rel="noopener noreferrer" target="_blank" data-tilt>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3c.3 2.4 1.6 4.2 4 4.6v3c-1.4 0-2.7-.5-4-1.3v6.4A6.7 6.7 0 1 1 9.5 9.2v3.1a3.5 3.5 0 1 0 2.5 3.3V3h2z"/></svg>
+          <span class="soc-name">TikTok</span><span class="soc-cta">@beiroles <span aria-hidden="true">↗</span></span>
+        </a>
+      </li>
+    </ul>
+    <p class="motto reveal">As Beiras são melhores<br>do que tu pensas!</p>
+  </div>
+</section>
+
+<!-- ============ NEWSLETTER ============ -->
+<section id="newsletter" class="section news">
+  <div class="news-orbs" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="wrap news-grid">
+    <div class="news-text reveal">
+      <p class="eyebrow">04 — Newsletter</p>
+      <h2>Notícias das Beiras, <em>direto no teu correio.</em></h2>
+      <p class="intro">De vez em quando mando-te notícias das Beiras: uma história, uma festa, uma palavra à beirão. Sem enfado, e sais quando quiseres.</p>
+      <ul class="perks">
+        <li>Uma história das Beiras, contada sem pressa</li>
+        <li>As festas e as romarias que não podes perder</li>
+        <li>Uma palavra à beirão, para não ficares à nora</li>
+        <li>És o primeiro a saber quando a app sair</li>
+      </ul>
+    </div>
+
+    <div class="signup-wrap reveal">
+      <form class="signup" method="post" action="https://dec9aac6.sibforms.com/serve/MUIFAIe3t8RlbF22K8ywPNQDO0FspeMsp84mU2vhTFoVUFDFAsQFgVx2MUDILcPhJM20GbFE12L2bdOqYewrWEFBGP8MER0ICCCg7OMMyyMA0_iAFgiWv2MjPd0IAW8SP4c7c-FF0djMluiRTe4aa8WoZsf17w3-UxjB2evv8zHXJYQCSL-raocsYsg1CdWUVAXZces8hEFGRqShSQ==">
+        <div class="signup-top">
+          <img src="img/favicon.png" alt="" width="52" height="52">
+          <div>
+            <label for="EMAIL">Junta-te à malta</label>
+            <p>Grátis. Sem spam. Só Beiras.</p>
+          </div>
+        </div>
+        <div class="field">
+          <input type="email" id="EMAIL" name="EMAIL" placeholder="o.teu@email.pt" autocomplete="email" required>
+          <button class="btn btn-glow" type="submit">Quero receber</button>
+        </div>
+        <label class="consent"><input type="checkbox" name="OPT_IN" value="1" required> <span>Aceito receber a newsletter do Beirolês. Podes sair quando quiseres. <a href="privacidade.html">Privacidade</a></span></label>
+        <input type="text" name="email_address_check" value="" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input type="hidden" name="locale" value="pt">
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACTO ============ -->
+<section id="contacto" class="section contact">
+  <div class="wrap contact-inner reveal">
+    <p class="eyebrow">05 — Escreve-me</p>
+    <p class="contact-line">Se me quiseres escrever, o correio chega a</p>
+    <a class="mail" href="mailto:geral@beiroles.pt">geral@beiroles.pt</a>
   </div>
 </section>
 
@@ -142,9 +267,15 @@
 
 <footer class="footer">
   <div class="wrap">
-    <p class="links"><a href="privacidade.html">Política de privacidade</a></p>
-    <p class="tiny">© 2026 O Beirolês.</p>
+    <p class="footer-word" aria-hidden="true">Beirolês</p>
+    <div class="footer-row">
+      <p class="tiny">© 2026 O Beirolês. Feito nas Beiras, sem pressa nenhuma.</p>
+      <p class="links"><a href="privacidade.html">Política de privacidade</a></p>
+    </div>
   </div>
 </footer>
+
+<script src="js/serra.js" defer></script>
+<script src="js/main.js" defer></script>
 </body>
 </html>
