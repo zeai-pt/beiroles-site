@@ -349,3 +349,6 @@ body:not(.home) .topbar{background:rgba(11,13,31,.85)}
   .marquee-track{flex-wrap:wrap;width:auto;justify-content:center}
   .marquee-track>:nth-child(n+11){display:none}
 }
+.form-msg{margin:14px 0 0;font-weight:600;min-height:1.2em}
+.form-msg.ok{color:var(--ouro,#f2b233)}
+.form-msg.err{color:#ff8a7a}

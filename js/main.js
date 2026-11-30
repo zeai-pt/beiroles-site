@@ -125,3 +125,42 @@
     }, 5200);
   }
 })();
+
+/* Newsletter: envia para o Brevo sem sair da página e mostra a resposta */
+(() => {
+  const form = document.querySelector("form.signup");
+  if (!form || !window.fetch) return;
+  const msg = document.createElement("p");
+  msg.className = "form-msg";
+  msg.setAttribute("role", "status");
+  msg.setAttribute("aria-live", "polite");
+  form.appendChild(msg);
+  const btn = form.querySelector('button[type="submit"]');
+  const show = (text, ok) => {
+    msg.textContent = text;
+    msg.classList.toggle("ok", !!ok);
+    msg.classList.toggle("err", !ok);
+  };
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const email = form.querySelector('input[name="EMAIL"]');
+    if (email && !email.checkValidity()) { show("Esse email não parece certo. Vê lá outra vez.", false); return; }
+    if (btn) { btn.disabled = true; btn.dataset.txt = btn.textContent; btn.textContent = "A enviar…"; }
+    show("", true);
+    try {
+      const url = form.action + (form.action.includes("?") ? "&" : "?") + "isAjax=1";
+      const res = await fetch(url, { method: "POST", body: new FormData(form) });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data.success) {
+        form.reset();
+        show("Obrigado! Vais receber um email para confirmar a inscrição. Vê também no spam.", true);
+      } else {
+        show("Não consegui inscrever-te agora. Tenta outra vez daqui a pouco.", false);
+      }
+    } catch (err) {
+      show("Não consegui inscrever-te agora. Tenta outra vez daqui a pouco.", false);
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = btn.dataset.txt || "Quero receber"; }
+    }
+  });
+})();
