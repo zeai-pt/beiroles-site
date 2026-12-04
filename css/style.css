@@ -298,6 +298,43 @@ body:not(.home) .topbar{background:rgba(11,13,31,.85)}
 .legal p,.legal li{color:var(--suave)}
 .legal ul{padding-left:1.2em}
 
+/* ---------- arquivo e edição da newsletter ---------- */
+.nl-page{background:var(--papel)}
+.nl-main{padding-top:130px;padding-bottom:clamp(48px,8vw,90px)}
+.nl-main h1{font-size:clamp(2.2rem,6vw,3.6rem);font-weight:800;letter-spacing:-.03em;margin:0 0 .4em}
+.nl-main .intro{max-width:36em;color:var(--suave);margin:0 0 2em}
+.nl-status{margin:0 0 1.4em;font-weight:600;color:var(--suave)}
+.nl-status.err{color:var(--vermelho)}
+.nl-list{display:grid;gap:22px;margin:0 0 1em}
+.nl-card{display:grid;grid-template-columns:minmax(0,1fr);gap:0;background:#fff;border:1px solid rgba(34,29,23,.08);border-radius:var(--r);overflow:hidden;text-decoration:none;color:inherit;box-shadow:0 16px 40px -28px rgba(0,0,0,.35);transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+.nl-card:hover{transform:translateY(-3px);box-shadow:0 22px 44px -24px rgba(0,0,0,.45)}
+.nl-card-media{background:var(--papel2);min-height:180px}
+.nl-card-media img{width:100%;height:100%;object-fit:cover;aspect-ratio:16/10}
+.nl-card-body{padding:22px 24px 24px}
+.nl-card time,.nl-date{display:block;font:700 .82rem var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--vermelho);margin:0 0 .5em}
+.nl-card h2{font-size:clamp(1.35rem,2.8vw,1.85rem);margin:0 0 .35em}
+.nl-card p{margin:0 0 1em;color:var(--suave)}
+.nl-card-more{font-weight:700;color:var(--vermelho)}
+.nl-card:hover .nl-card-more{color:var(--tinta)}
+.nl-empty{background:var(--papel2);border-radius:var(--r);padding:clamp(24px,4vw,36px);margin:0 0 1em}
+.nl-empty p{margin:0 0 1em;font-size:1.12rem;color:var(--texto);max-width:36em}
+.nl-empty p:last-child{margin-bottom:0}
+.nl-edicao-wrap{max-width:820px}
+.nl-edicao-wrap .back{display:inline-block;margin-bottom:1.4em;text-decoration:none;font-weight:700;color:var(--vermelho)}
+.nl-edicao-wrap .back:hover{color:var(--tinta)}
+.nl-edicao-head{margin-bottom:1.8em}
+.nl-resumo{font-size:1.12rem;color:var(--suave);max-width:36em}
+.nl-edicao-img{width:100%;border-radius:18px;margin:1.2em 0 0;background:var(--papel2)}
+.nl-html{overflow-x:auto;color:var(--texto);line-height:1.65}
+.nl-html img{max-width:100%;height:auto;border-radius:8px}
+.nl-html table{max-width:100%;border-collapse:collapse}
+.nl-html a{color:var(--vermelho)}
+@media(min-width:720px){
+  .nl-card{grid-template-columns:220px minmax(0,1fr)}
+  .nl-card-media{min-height:100%}
+  .nl-card-media img{aspect-ratio:auto;height:100%}
+}
+
 /* ---------- ecrãs maiores ---------- */
 @media(max-width:639px){
   .card-feature{min-height:440px}
